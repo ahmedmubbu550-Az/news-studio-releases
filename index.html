@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NewsStudio · Install</title>
+<meta name="description" content="Install the NewsStudio Android app and keep it up to date.">
+<style>
+  :root { --bg:#0E131A; --surface:#151C26; --border:#2A3441; --text:#E8ECF2; --muted:#AEB7C3; --dim:#7E8896; --red:#C8102E; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font: 700 48px/1 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; margin: 8px 0 4px; letter-spacing: .01em; }
+  h2 { font: 700 24px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; margin: 36px 0 10px; border-top: 3px solid var(--text); padding-top: 14px; }
+  .kicker { display:inline-block; background:var(--red); color:#fff; font-weight:600; font-size:12px; letter-spacing:.14em; text-transform:uppercase; padding:6px 10px; }
+  p { margin: 10px 0; color: var(--muted); max-width: 60ch; }
+  .btn { display:inline-block; background:var(--red); color:#fff; text-decoration:none; font-weight:600; padding:14px 22px; border-radius:4px; margin: 14px 0 6px; }
+  .btn:focus-visible { outline: 3px solid #fff; }
+  .meta { font: 13px/1.5 "IBM Plex Mono", ui-monospace, Menlo, monospace; color: var(--dim); word-break: break-all; }
+  ol { padding-left: 22px; color: var(--text); }
+  li { margin: 10px 0; }
+  li::marker { color: var(--red); font-weight: 700; }
+  .note { background: var(--surface); border-left: 4px solid var(--red); padding: 12px 16px; border-radius: 4px; color: var(--text); }
+  code { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; background: var(--surface); padding: 1px 6px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="kicker">Android · direct install</span>
+  <h1>NewsStudio</h1>
+  <p>Branded news graphics and short videos from templates, in 9:16, 16:9, 1:1 and 4:5. This app is installed from this page, not from the Play Store.</p>
+
+  <a class="btn" id="download" href="#">Download the app</a>
+  <div class="meta" id="version">Checking the latest version…</div>
+
+  <h2>Install in four steps</h2>
+  <ol>
+    <li>Tap <strong>Download the app</strong>. Chrome may ask "Download anyway?" because the file is an app. Tap <strong>Download anyway</strong>.</li>
+    <li>Open the downloaded file from the notification or your Downloads folder.</li>
+    <li>If Android says this source is not allowed, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back and tap <strong>Install</strong>.</li>
+    <li>Google Play Protect may show "Unsafe app blocked" or "Unknown app". Tap <strong>More details</strong>, then <strong>Install anyway</strong>. This appears for every app that is not from the Play Store.</li>
+  </ol>
+
+  <h2>Updating later</h2>
+  <p>Most fixes arrive on their own the next time you open the app. When a new download is needed, the app shows a banner that brings you back here. Install the new file over the old one: your drafts and brand kit stay on the phone.</p>
+  <p class="note">Never install NewsStudio from a file someone forwarded in a chat. Only the file from this page is signed with our key, and only it can update your existing installation.</p>
+
+  <h2>Check the file is genuine</h2>
+  <p>The SHA-256 fingerprint of the current download is shown above. On a computer: <code>shasum -a 256 newsstudio.apk</code> (Mac) or <code>certutil -hashfile newsstudio.apk SHA256</code> (Windows) must print the same value.</p>
+
+  <h2>Need help?</h2>
+  <p>Email <a id="support" href="mailto:support@homeslystays.com" style="color:var(--text)">support@homeslystays.com</a> with your phone model and a screenshot.</p>
+</main>
+<script>
+  (async () => {
+    const btn = document.getElementById("download");
+    const meta = document.getElementById("version");
+    try {
+      const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
+      const v = await r.json();
+      btn.href = v.apkUrl;
+      btn.textContent = "Download NewsStudio " + v.latestVersion;
+      meta.innerHTML = "Version " + v.latestVersion + (v.releasedAt ? " · released " + v.releasedAt : "") + (v.sha256 ? "<br>SHA-256: " + v.sha256 : "") + (v.notes ? "<br>" + v.notes : "");
+    } catch (e) {
+      meta.textContent = "Could not load the version file. Try again in a minute.";
+    }
+  })();
+</script>
+</body>
+</html>
