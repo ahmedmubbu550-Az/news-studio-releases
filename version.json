@@ -1,8 +1,8 @@
 {
-  "latestVersion": "0.2.0",
+  "latestVersion": "0.3.0",
   "minVersion": "0.1.0",
-  "apkUrl": "https://github.com/ahmedmubbu550-Az/news-studio-releases/releases/download/v0.2.0/newsstudio-0.2.0.apk",
-  "sha256": "659eda59eed0da44213d55ccc28d4bd9d9b2f748cf7006e1de60379a04fe44ad",
-  "releasedAt": "2026-12-08",
-  "notes": "TV Bulletin templates, text size and colour, reporter name, music or voice-over on videos."
+  "apkUrl": "https://github.com/ahmedmubbu550-Az/news-studio-releases/releases/download/v0.3.0/newsstudio-0.3.0.apk",
+  "sha256": "c6fe5a2211b201055ead316a296b1f5bfef5658fc4840de0df3744b8f02263fa",
+  "releasedAt": "2026-12-13",
+  "notes": "Music and voiceover now play in the app; four new templates."
 }
